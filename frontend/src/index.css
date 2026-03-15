@@ -1,0 +1,208 @@
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600&family=DM+Sans:wght@300;400;500;600;700&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: #0a0e1a;
+  color: #e2e8f0;
+  font-family: 'DM Sans', sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: #0f1526; }
+::-webkit-scrollbar-thumb { background: #1e2d4a; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #3b82f6; }
+
+/* ── Layout helpers ── */
+.table-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 24px;
+  border-bottom: 1px solid #1e2d4a;
+  background: #0f1526;
+  flex-shrink: 0;
+}
+
+.field-badge {
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 10px;
+  font-family: 'JetBrains Mono', monospace;
+  background: #141c32;
+  color: #64748b;
+  border: 1px solid #1e2d4a;
+}
+
+.card {
+  background: #0f1526;
+  border: 1px solid #1e2d4a;
+  border-radius: 10px;
+}
+
+/* ── Toolbar ── */
+.toolbar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 20px;
+  border-bottom: 1px solid #1e2d4a;
+  background: #0f1526;
+  flex-shrink: 0;
+}
+
+/* ── Inputs ── */
+.input-base {
+  background: #0a0e1a;
+  border: 1px solid #1e2d4a;
+  color: #cbd5e1;
+  border-radius: 8px;
+  padding: 6px 10px;
+  font-size: 12px;
+  font-family: 'JetBrains Mono', monospace;
+  outline: none;
+  transition: border-color 0.15s;
+}
+.input-base:focus { border-color: #3b82f6; }
+
+/* ── Buttons ── */
+.btn-primary {
+  background: #2563eb;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 6px 14px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s;
+  white-space: nowrap;
+}
+.btn-primary:hover { background: #3b82f6; }
+
+.btn-ghost {
+  background: transparent;
+  color: #94a3b8;
+  border: 1px solid #1e2d4a;
+  border-radius: 8px;
+  padding: 6px 14px;
+  font-size: 12px;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.btn-ghost:hover { background: #141c32; color: #e2e8f0; border-color: #334155; }
+
+.action-btn {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 4px 6px;
+  border-radius: 6px;
+  font-size: 14px;
+  transition: background 0.15s;
+}
+.action-btn:hover { background: rgba(255,255,255,0.05); }
+
+/* ── Table ── */
+.th-cell {
+  padding: 10px 12px;
+  text-align: left;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  font-weight: 500;
+  white-space: nowrap;
+  border-right: 1px solid #1e2d4a;
+  color: #94a3b8;
+}
+
+.tr-row {
+  border-bottom: 1px solid rgba(30,45,74,0.5);
+  transition: background 0.1s;
+}
+.tr-row:hover { background: rgba(20,28,50,0.6); }
+
+.td-cell {
+  padding: 6px 12px;
+  border-right: 1px solid rgba(30,45,74,0.3);
+  font-size: 12px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.action-cell {
+  position: sticky;
+  right: 0;
+  background: #0a0e1a;
+  border-left: 1px solid rgba(30,45,74,0.3);
+}
+.tr-row:hover .action-cell { background: #0f1526; }
+
+/* ── Cell inline edit ── */
+.cell-edit-input {
+  background: #0a0e1a;
+  border: 1px solid #3b82f6;
+  color: #e2e8f0;
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-family: 'JetBrains Mono', monospace;
+  outline: none;
+  width: 100%;
+  min-width: 80px;
+}
+
+/* ── Pagination ── */
+.pagination-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 20px;
+  border-top: 1px solid #1e2d4a;
+  background: #0f1526;
+  flex-shrink: 0;
+}
+
+.page-btn {
+  min-width: 28px;
+  height: 26px;
+  border-radius: 6px;
+  border: none;
+  background: transparent;
+  color: #94a3b8;
+  font-size: 12px;
+  cursor: pointer;
+  transition: all 0.15s;
+  padding: 0 4px;
+}
+.page-btn:hover:not(:disabled) { background: #141c32; color: #fff; }
+.page-btn:disabled { opacity: 0.3; cursor: not-allowed; }
+
+/* ── DB switch animation ── */
+@keyframes fadeInOut {
+  0%   { opacity: 0; }
+  20%  { opacity: 1; }
+  80%  { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+@keyframes bounce {
+  0%, 100% { transform: translateY(0);    opacity: 0.4; }
+  50%       { transform: translateY(-8px); opacity: 1;   }
+}
+
+/* ── Table content fade in ── */
+@keyframes contentFadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0);   }
+}
+
+.content-enter {
+  animation: contentFadeIn 0.3s ease;
+}
